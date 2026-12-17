@@ -1,0 +1,89 @@
+FarbLUT 2.0 für Adobe Photoshop Lightroom 5.5 unter Windows x64
+
+UPDATE UND INSTALLATION
+
+ZIP vollständig entpacken. Falls Version 1 bereits geladen ist, Lightroom
+schließen. Den bisherigen Ordner FarbLUT.lrplugin durch den gleichnamigen
+Ordner aus diesem Paket ersetzen. Eigene LUTs außerhalb des Plugin-Ordners
+aufbewahren. Lightroom neu starten und im Zusatzmodul-Manager die Version
+prüfen. Bei neuem Speicherort den alten Eintrag entfernen und über Datei >
+Zusatzmodul-Manager > Hinzufügen den neuen Ordner FarbLUT.lrplugin auswählen.
+Die EXE wird von Lightroom aufgerufen. Sie benötigt das Windows .NET Framework
+4.x mit WPF. Der Quelltext liegt bei. Die Verarbeitung erfolgt lokal.
+
+ENTWICKELN UND KOPIEN IM KATALOG ANLEGEN
+
+1. Im Filmstreifen ein oder mehrere Fotos markieren. Datei >
+   Zusatzmoduloptionen > FarbLUT – LUTs anwenden… öffnen.
+2. Beim ersten Start nach dem Rendern der Vorschau einen Ordner wählen.
+   Lightroom merkt sich die Auswahl auch beim Abbrechen des FarbLUT-Fensters.
+   „Ordner wählen“ ändert sie. „Aktualisieren“ liest die Dateiliste neu ein.
+   Relative Pfade unterscheiden gleichnamige Dateien in Unterordnern.
+   Nicht zugängliche Ordner und Verzeichnisverknüpfungen können entfallen.
+   Bei Cloud-Speichern die LUTs lokal verfügbar halten.
+3. Ein Klick zeigt eine LUT bei 100 % zusätzlich zur unteren Liste an.
+   Doppelklick oder „LUT hinzufügen“ übernimmt sie für die Ausgabe.
+   Die Ausgabe verwendet nur die untere Liste, von oben nach unten.
+   Beispiel zum Ausprobieren im Ordner Beispiel-LUTs
+   „01 Abendlicht“ mit 65 % und danach „02 Matte Schatten“ mit 40 %.
+4. Eine übernommene LUT unten markieren. Die Stärke ändern, den Eintrag
+   verschieben oder entfernen. „Vorher anzeigen“ zeigt den Ausgangszustand
+   mit den bisherigen Lightroom-Einstellungen. Das Fenster lässt sich
+   maximieren. Die Vorschau zeigt nur das aktive Foto als verkleinertes JPEG.
+5. Unten links TIFF oder PNG mit 16 Bit je Kanal oder JPG mit 8 Bit wählen.
+   Bei JPG lässt sich die Qualität von 0 bis 100 % einstellen. 0 nutzt die
+   niedrigste Encoderstufe 1, Standard sind 92 %. Mit „Auf … anwenden“
+   wird jedes markierte Bild in voller Größe als sRGB-Kopie verarbeitet.
+6. Die Kopien liegen als …-LUT.tif, …-LUT.png oder …-LUT.jpg neben dem
+   Original. Vorhandene Dateien bleiben erhalten. Bei einem Konflikt kommt
+   eine Nummer hinzu. Falls die aktuelle Sammlung oder ein Filter die Kopie
+   ausblendet, in der Bibliothek den Originalordner öffnen.
+
+Die LUTs werden in die Pixel eingerechnet. Für eine andere Kombination erneut
+vom Original starten. Das Original behält seine Einstellungen. Die Kopien
+enthalten das Farbprofil, aber keine übernommenen EXIF- oder IPTC-Daten.
+Pro 24 MP benötigt ein unkomprimiertes TIFF etwa 144 MB. Auch bei JPG und PNG
+benötigt das Plugin temporär Platz für ein TIFF. Ein Abbruch wirkt zwischen
+Fotos. Bereits importierte Kopien bleiben bestehen.
+
+LIGHTROOM-EXPORT OHNE KATALOGKOPIE
+
+1. Datei > Exportieren öffnen und als Ziel Festplatte wählen.
+2. Im linken Bereich „Nachbearbeitungsaktionen“ FarbLUT markieren und
+   per Doppelklick oder „Hinzufügen“ aktivieren. Rechts zum Abschnitt
+   FarbLUT scrollen. Er ist unabhängig von der Auswahl „Nach Export“.
+3. Eine LUT aus dem gespeicherten Ordner und seinen Unterordnern wählen.
+   Die Stärke von 0 bis 100 % einstellen. Ordner und Liste können auch
+   hier geändert bzw. aktualisiert werden. Der Ordner gilt für beide Dialoge.
+4. In den Lightroom-Dateieinstellungen JPEG oder TIFF wählen. Für die
+   mitgelieferten LUTs sRGB einstellen. „Diesem Katalog hinzufügen“ muss
+   deaktiviert sein. Dann „Exportieren“ anklicken. Zum Ausschalten die
+   Nachbearbeitungsaktion wieder entfernen.
+
+Diese Aktion bearbeitet die von Lightroom gerenderte Exportdatei einmal.
+Sie legt keine zusätzliche Katalogkopie an. Bei Stärke 0 bleibt der Export
+unverändert. PNG gibt es im separaten FarbLUT-Fenster. Bei JPEG erfolgt
+eine erneute Komprimierung mit der eingestellten Qualität. Dateigrößenlimits
+können daher überschritten werden. TIFF wird unkomprimiert geschrieben.
+Der Filter übergibt vorhandene Metadaten und das Farbprofil an den Encoder.
+Einzelne Metadaten können sich ändern. Die LUT wirkt auch auf Wasserzeichen.
+Bei einem Filterfehler kann die von Lightroom erzeugte Datei ohne LUT im
+Zielordner verbleiben. Fehlermeldungen vor der Weitergabe prüfen.
+
+LUT-FORMATE
+
+• CUBE-Textdateien mit LUT_3D_SIZE (2 bis 129, trilineare Interpolation)
+  oder LUT_1D_SIZE, jeweils mit der Endung .cube oder .lut.
+• Discreet-Textdateien mit LUT:-Kopfzeile und einer oder drei ganzzahligen
+  Tabellen, z. B. LUT: 3 1024 1024.
+• Kombinierte 1D-/3D-Tabellen in einer Datei, proprietäre Binärformate
+  und andere .lut-Varianten werden nicht unterstützt. Eine Umrechnung von
+  Kamera-Log in sRGB oder Rec. 709 erfolgt nicht automatisch.
+
+TESTS
+
+Geprüft wurden die Lua-Syntax, die Verarbeitung von Testbildern mit Farbprofil,
+die Vorschau mit einem 300-dpi-Hochformat, die Unterordnersuche, das Layout
+bei vergrößertem Fenster und die Übergabe vom Lua-Filter an die EXE mit
+simulierter Lightroom-Schnittstelle. Ein vollständiger Durchlauf in der
+Lightroom-Oberfläche steht noch aus.
